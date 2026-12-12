@@ -24,6 +24,12 @@ jobs:
         with:
           repository: Xrora-Digital-Solutions/xrora-website
           path: sito
+      - name: Sito completo prototipo 2
+        uses: actions/checkout@v4
+        with:
+          repository: Xrora-Digital-Solutions/xrora-website
+          ref: prototipo-2
+          path: proto
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,6 +50,11 @@ jobs:
             cp -r sito/dist/. "out/$v/"
             (cd sito && git checkout -- . && rm -f src/styles/prove.css && rm -rf dist)
           done
+          (cd proto && npm ci \
+            && sed -i 's#site: "[^"]*"#site: "https://giojo07.github.io"#; s#base: "[^"]*"#base: "/xrora-prove/prototipo-2"#' astro.config.mjs \
+            && npx astro build)
+          mkdir -p out/prototipo-2
+          cp -r proto/dist/. out/prototipo-2/
           cp prove/index.html out/index.html
           cp -r awwwards out/awwwards
           touch out/.nojekyll
