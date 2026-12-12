@@ -45,6 +45,7 @@ jobs:
             (cd sito && git checkout -- . && rm -f src/styles/prove.css && rm -rf dist)
           done
           cp prove/index.html out/index.html
+          cp -r awwwards out/awwwards
           touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
