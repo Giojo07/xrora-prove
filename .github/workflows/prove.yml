@@ -1,0 +1,61 @@
+name: Prove di stile
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sito ufficiale
+        uses: actions/checkout@v4
+        with:
+          repository: Xrora-Digital-Solutions/xrora-website
+          path: sito
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sito/package-lock.json
+      - name: Dipendenze
+        working-directory: sito
+        run: |
+          npm ci
+          npm i --no-save @fontsource-variable/fraunces
+      - name: Costruisci le prove
+        run: |
+          mkdir -p out
+          for v in notte pellicola grafite viola; do
+            node prove/applica.mjs sito "$v"
+            (cd sito && npx astro build)
+            mkdir -p "out/$v"
+            cp -r sito/dist/. "out/$v/"
+            (cd sito && git checkout -- . && rm -f src/styles/prove.css && rm -rf dist)
+          done
+          cp prove/index.html out/index.html
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
