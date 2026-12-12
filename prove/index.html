@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>XRORA · prove di stile</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem); background: #0b0d10; color: #eef1ee; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em; }
+  p.lead { max-width: 40rem; margin-top: .75rem; color: #b8beb9; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  a.card { display: grid; gap: .6rem; padding: 1rem; border: 1px solid #2a2f33; border-radius: 1rem; color: inherit; text-decoration: none; transition: transform .25s, border-color .25s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: #78d7a2; }
+  .sw { height: 120px; border-radius: .7rem; position: relative; overflow: hidden; }
+  .sw::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgb(0 0 0 / 35%)); }
+  .sw i { position: absolute; width: 1.4rem; height: 1.4rem; border-radius: 50%; right: .8rem; bottom: .8rem; z-index: 1; }
+  h2 { font-size: 1.15rem; }
+  .card p { color: #b8beb9; font-size: .92rem; }
+  .orig { display: inline-block; margin-top: 2.5rem; color: #78d7a2; }
+</style>
+</head>
+<body>
+  <h1>XRORA · prove di stile</h1>
+  <p class="lead">Quattro sfondi diversi per il tema scuro, tutti con grana leggera, più profondità e titoli più decisi. Apri ognuna e guardala da computer e da telefono.</p>
+  <div class="grid">
+    <a class="card" href="notte/"><span class="sw" style="background:radial-gradient(80% 90% at 15% 0%,rgb(70 230 175/.35),transparent 70%),radial-gradient(70% 90% at 100% 40%,rgb(90 120 255/.35),transparent 70%),#060a13"><i style="background:#6ff0c0"></i></span><h2>Notte</h2><p>Blu notte profondo, come il cielo dietro l'aurora.</p></a>
+    <a class="card" href="pellicola/"><span class="sw" style="background:radial-gradient(80% 90% at 15% 0%,rgb(80 255 190/.3),transparent 70%),radial-gradient(70% 90% at 100% 40%,rgb(160 110 255/.3),transparent 70%),#050505"><i style="background:#7af5c4"></i></span><h2>Pellicola</h2><p>Nero vero con grana da pellicola, senza linee tra le sezioni.</p></a>
+    <a class="card" href="grafite/"><span class="sw" style="background:radial-gradient(80% 90% at 15% 0%,rgb(146 232 191/.22),transparent 70%),radial-gradient(70% 90% at 100% 40%,rgb(240 190 120/.2),transparent 70%),#141316"><i style="background:#92e8bf"></i></span><h2>Grafite</h2><p>Antracite calda e titoli con grazie: più editoriale, meno "tech".</p></a>
+    <a class="card" href="viola/"><span class="sw" style="background:radial-gradient(80% 90% at 15% 0%,rgb(142 240 200/.28),transparent 70%),radial-gradient(70% 90% at 100% 40%,rgb(170 110 255/.45),transparent 70%),#0b0812"><i style="background:#8ef0c8"></i></span><h2>Viola</h2><p>Viola scurissimo che richiama la parte viola dell'aurora.</p></a>
+  </div>
+  <a class="orig" href="https://xrora-digital-solutions.github.io/xrora-website/">Confronta con il sito attuale →</a>
+</body>
+</html>

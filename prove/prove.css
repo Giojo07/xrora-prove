@@ -1,0 +1,164 @@
+/* ================================================================== */
+/* Prove di stile XRORA: cambiano solo il tema scuro.                  */
+/* Ogni prova si attiva con <html data-prova="nome">.                  */
+/* ================================================================== */
+@import "@fontsource-variable/fraunces";
+
+/* ---------- Palette ---------- */
+html.dark[data-prova="notte"] {
+  --xrora-bg: #060a13;
+  --xrora-bg-elevated: #0d1424;
+  --xrora-surface: #0b1220;
+  --xrora-surface-solid: #0b1220;
+  --xrora-border: #25314a;
+  --xrora-border-strong: #4b5b7a;
+  --xrora-text: #e9eff8;
+  --xrora-text-muted: #aab7cd;
+  --xrora-accent: #6ff0c0;
+  --xrora-accent-contrast: #04121a;
+  --xrora-glass-bg: #060a13;
+  --xrora-glass-border: #25314a;
+  --prova-glow-a: rgb(70 230 175 / 22%);
+  --prova-glow-b: rgb(90 120 255 / 20%);
+  --prova-grain: 0.07;
+}
+html.dark[data-prova="pellicola"] {
+  --xrora-bg: #050505;
+  --xrora-bg-elevated: #121213;
+  --xrora-surface: #0d0d0e;
+  --xrora-surface-solid: #0d0d0e;
+  --xrora-border: #2b2b2e;
+  --xrora-border-strong: #5a5a60;
+  --xrora-text: #f2f2f0;
+  --xrora-text-muted: #b7b7b4;
+  --xrora-accent: #7af5c4;
+  --xrora-accent-contrast: #050505;
+  --xrora-glass-bg: #050505;
+  --xrora-glass-border: #2b2b2e;
+  --prova-glow-a: rgb(80 255 190 / 18%);
+  --prova-glow-b: rgb(160 110 255 / 18%);
+  --prova-grain: 0.13;
+}
+html.dark[data-prova="grafite"] {
+  --xrora-bg: #141316;
+  --xrora-bg-elevated: #211f24;
+  --xrora-surface: #1b1a1e;
+  --xrora-surface-solid: #1b1a1e;
+  --xrora-border: #3a363f;
+  --xrora-border-strong: #6b6571;
+  --xrora-text: #f3eee6;
+  --xrora-text-muted: #c1b9ad;
+  --xrora-accent: #92e8bf;
+  --xrora-accent-contrast: #141316;
+  --xrora-glass-bg: #141316;
+  --xrora-glass-border: #3a363f;
+  --prova-glow-a: rgb(146 232 191 / 12%);
+  --prova-glow-b: rgb(240 190 120 / 10%);
+  --prova-grain: 0.09;
+}
+html.dark[data-prova="viola"] {
+  --xrora-bg: #0b0812;
+  --xrora-bg-elevated: #17112a;
+  --xrora-surface: #120d20;
+  --xrora-surface-solid: #120d20;
+  --xrora-border: #33294b;
+  --xrora-border-strong: #625382;
+  --xrora-text: #f0ecfa;
+  --xrora-text-muted: #bdb3d7;
+  --xrora-accent: #8ef0c8;
+  --xrora-accent-contrast: #0b0812;
+  --xrora-glass-bg: #0b0812;
+  --xrora-glass-border: #33294b;
+  --prova-glow-a: rgb(142 240 200 / 16%);
+  --prova-glow-b: rgb(170 110 255 / 26%);
+  --prova-grain: 0.07;
+}
+
+/* ---------- Meno piatto: grana, profondità, luce ---------- */
+html.dark[data-prova] body {
+  background:
+    radial-gradient(60vw 50vh at 10% 0%, var(--prova-glow-a), transparent 70%),
+    radial-gradient(50vw 50vh at 100% 30%, var(--prova-glow-b), transparent 70%),
+    var(--xrora-bg);
+  background-attachment: fixed;
+}
+html.dark[data-prova] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: var(--prova-grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+/* Le sezioni non sono più tutte uguali: fasce alterne con una luce. */
+html.dark[data-prova] .oz-block {
+  position: relative;
+  border-top-color: color-mix(in srgb, var(--xrora-border) 60%, transparent);
+}
+html.dark[data-prova] main > section:nth-of-type(even).oz-block {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--xrora-bg-elevated) 55%, transparent),
+    transparent 85%
+  );
+}
+/* Schede con un po' di volume invece del solo bordo. */
+html.dark[data-prova]
+  :is(
+    .oz-bento-card,
+    .oz-faq-item,
+    .oz-other,
+    .oz-live-card,
+    .oz-facts li,
+    .oz-channel-link,
+    .oz-form-panel,
+    .oz-deal-card,
+    .oz-blog-card,
+    .oz-soon,
+    .oz-map,
+    .oz-browser
+  ) {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--xrora-text) 5%, transparent),
+      transparent 40%
+    ),
+    var(--xrora-surface-solid);
+  border-color: color-mix(in srgb, var(--xrora-border) 75%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--xrora-text) 8%, transparent),
+    0 24px 50px -30px rgb(0 0 0 / 70%);
+}
+/* Titoli più decisi. */
+html.dark[data-prova] .oz-h2 {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Grafite: titoli editoriali con un carattere con grazie ---------- */
+html.dark[data-prova="grafite"] :is(h1, h2, .oz-h2, .oz-area-title, .oz-about-title, .oz-hz-title) {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+html.dark[data-prova="grafite"] .oz-area-hero .oz-area-title {
+  background: none;
+  color: var(--xrora-text);
+}
+html.dark[data-prova="grafite"] :is(.oz-area-lead, .oz-chips a) {
+  border-radius: 0.4rem;
+}
+
+/* ---------- Pellicola: aurora più viva e bordi quasi spariti ---------- */
+html.dark[data-prova="pellicola"] .oz-block {
+  border-top-color: transparent;
+}
+html.dark[data-prova="pellicola"] .oz-h2 {
+  text-transform: none;
+  letter-spacing: -0.045em;
+}
