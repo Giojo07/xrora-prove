@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04060b">
+<title>XRORA — Un nuovo orizzonte per il tuo software</title>
+<meta name="description" content="XRORA Digital Solutions progetta e sviluppa siti e applicazioni web. Prova di concept.">
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Ccircle cx=%2724%27 cy=%2725%27 r=%2716%27 fill=%27none%27 stroke=%27%2364ffbf%27 stroke-width=%276%27/%3E%3Cpath d=%27M4 30h40%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sun" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="g-sun" x1="30" y1="170" x2="170" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#64ffbf"/><stop offset=".55" stop-color="#4de1ff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><circle cx="100" cy="100" r="70" fill="none" stroke="url(#g-sun)" stroke-width="22"/></svg></div>
+<div class="ridges" aria-hidden="true"></div>
+<div class="horizon" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#intro" class="brand" aria-label="XRORA, torna all'inizio">XR<span class="brand-o"></span>RA</a>
+  <nav aria-label="Sezioni">
+    <a href="#aree">Cosa facciamo</a>
+    <a href="#metodo">Metodo</a>
+    <a href="#alba">Contatti</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+  <section id="intro" class="intro" aria-labelledby="t-intro">
+    <h1 id="t-intro" class="mega" aria-label="XRORA">
+      <span>X</span><span>R</span><span class="mega-o"><i></i></span><span>R</span><span>A</span>
+    </h1>
+    <p class="intro-line">Un nuovo orizzonte <em>per il tuo software.</em></p>
+    <p class="intro-hint" aria-hidden="true"><span></span>Scorri verso l'alba</p>
+  </section>
+
+  <section id="manifesto" class="manifesto" aria-label="Chi siamo">
+    <p class="say" data-say>
+      Costruiamo siti e applicazioni che restano <em>chiari</em>, <em>veloci</em> e <em>vostri</em>, anche quando il progetto cresce.
+    </p>
+    <p class="say-small">XRORA Digital Solutions · sviluppo web da Aci Sant'Antonio, in Sicilia, per chi vuole guardare un po' più lontano.</p>
+  </section>
+
+  <section id="aree" class="aree" aria-labelledby="t-aree">
+    <div class="aree-pin">
+      <h2 id="t-aree" class="aree-title">Tre valli,<br><em>un solo cielo.</em></h2>
+      <div class="aree-track" data-track>
+        <article class="valle" style="--hue:160">
+          <svg class="valle-peak" viewBox="0 0 600 300" aria-hidden="true"><path d="M0 300 L120 170 L190 220 L300 60 L410 200 L470 150 L600 300Z"/></svg>
+          <div class="valle-copy">
+            <h3>Privati</h3>
+            <p>Un sito tuo, la pagina del tuo evento, una piccola app per le cose di ogni giorno. Semplice da usare, anche senza essere esperti.</p>
+            <ul><li>Portfolio e siti personali</li><li>Pagine per eventi</li><li>Piccole app</li></ul>
+            <a class="link" href="https://xrora-digital-solutions.github.io/xrora-website/prodotti/privati/">Scopri Privati <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="valle" style="--hue:190">
+          <svg class="valle-peak" viewBox="0 0 600 300" aria-hidden="true"><path d="M0 300 L90 210 L170 120 L240 180 L330 40 L420 160 L520 110 L600 300Z"/></svg>
+          <div class="valle-copy">
+            <h3>Aziende</h3>
+            <p>Il sito della tua attività e gli strumenti per clienti, ordini e appuntamenti. Collegati a quello che usi già e seguiti nel tempo.</p>
+            <ul><li>Siti aziendali</li><li>Gestionali e aree clienti</li><li>Prenotazioni</li></ul>
+            <a class="link" href="https://xrora-digital-solutions.github.io/xrora-website/prodotti/aziende/">Scopri Aziende <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="valle" style="--hue:265">
+          <svg class="valle-peak" viewBox="0 0 600 300" aria-hidden="true"><path d="M0 300 L140 150 L210 190 L280 90 L350 130 L430 30 L520 170 L600 300Z"/></svg>
+          <div class="valle-copy">
+            <h3>Progetti speciali</h3>
+            <p>Prototipi da provare, pagine per un lancio, collaborazioni con altri studi. Per le idee che non stanno in una casella.</p>
+            <ul><li>Prototipi</li><li>Esperienze interattive</li><li>Collaborazioni</li></ul>
+            <a class="link" href="https://xrora-digital-solutions.github.io/xrora-website/prodotti/progetti-speciali/">Scopri Progetti speciali <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo" class="metodo" aria-labelledby="t-metodo">
+    <h2 id="t-metodo">La strada, <em>passo dopo passo.</em></h2>
+    <div class="trail">
+      <svg class="trail-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="g-trail" x1="0" x2="1"><stop offset="0" stop-color="#64ffbf"/><stop offset=".6" stop-color="#4de1ff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs>
+        <path d="M20 560 C 200 520, 180 380, 330 360 S 520 300, 560 230 S 760 160, 820 110 S 940 60, 985 30" pathLength="1" data-trail/>
+      </svg>
+      <ol class="stops">
+        <li style="--x:4%;--y:78%"><h3>Ascolto</h3><p>Capiamo chi userà il progetto e cosa deve ottenere.</p></li>
+        <li style="--x:30%;--y:52%"><h3>Struttura</h3><p>Prima l'ordine dei contenuti, poi l'aspetto.</p></li>
+        <li style="--x:55%;--y:30%"><h3>Sviluppo</h3><p>Codice leggibile, veloce e accessibile.</p></li>
+        <li style="--x:78%;--y:6%"><h3>Cura</h3><p>Restiamo dopo il lancio, perché un sito vive.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="alba" class="alba" aria-labelledby="t-alba">
+    <h2 id="t-alba">Il prossimo orizzonte<br><em>lo costruiamo insieme.</em></h2>
+    <p>Raccontaci la tua idea, anche se è ancora confusa. Ti rispondiamo con una prima proposta di percorso, tempi e costi.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:info@xrora.com?subject=Un%20nuovo%20progetto" data-magnet>Scrivici <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="https://wa.me/393487429068" target="_blank" rel="noopener noreferrer" data-magnet>WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>XRORA Digital Solutions · Via Alexander Fleming, 95025 Aci Sant'Antonio (CT)</p>
+  <p><a href="mailto:info@xrora.com">info@xrora.com</a> · <a href="https://www.instagram.com/xroradigital" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://xrora-digital-solutions.github.io/xrora-website/privacy-policy/">Privacy</a></p>
+  <p class="foot-note">Prova di concept, non è il sito ufficiale.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
